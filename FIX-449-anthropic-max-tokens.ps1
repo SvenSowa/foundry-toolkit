@@ -33,19 +33,19 @@
     Show what would happen without making any changes.
 
 .EXAMPLE
-    .\Apply-Fix449.ps1
+    .\FIX-449-anthropic-max-tokens.ps1
     Apply the patch, auto-discovering the extension folder.
 
 .EXAMPLE
-    .\Apply-Fix449.ps1 -WhatIf
+    .\FIX-449-anthropic-max-tokens.ps1 -WhatIf
     Preview what the script would do without modifying any files.
 
 .EXAMPLE
-    .\Apply-Fix449.ps1 -Restore
+    .\FIX-449-anthropic-max-tokens.ps1 -Restore
     Roll back to the most recent backup created by a previous run.
 
 .EXAMPLE
-    .\Apply-Fix449.ps1 -ExtensionPath "C:\MyExtensions\ms-windows-ai-studio.windows-ai-studio-1.4.3"
+    .\FIX-449-anthropic-max-tokens.ps1 -ExtensionPath "C:\MyExtensions\ms-windows-ai-studio.windows-ai-studio-1.4.3"
     Apply the patch to a specific extension folder.
 
 .NOTES
@@ -176,7 +176,7 @@ if ($PSCmdlet.ShouldProcess($jsPath, 'Write patched extension.js')) {
         Write-Host "Done. Launch VS Code — the patched extension will load automatically." -ForegroundColor Green
     }
     Write-Host ""
-    Write-Host "To undo: .\Patch-FoundryToolkitClaudeOpusMaxTokenIssue.ps1 -Restore" -ForegroundColor DarkGray
+    Write-Host "To undo: .\FIX-449-anthropic-max-tokens.ps1 -Restore" -ForegroundColor DarkGray
 } else {
     Write-Host ""
     Write-Host "WhatIf: no files were modified." -ForegroundColor DarkYellow
