@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
     Patches the installed Foundry / AI Toolkit VS Code extension to fix GitHub
-    issue microsoft/foundry-toolkit#465 (Anthropic Claude Opus 4.7 / 4.8 fail
+    issue microsoft/foundry-toolkit#449 (Anthropic Claude Opus 4.7 / 4.8 fail
     with "max_tokens: Field required" when used through GitHub Copilot Chat).
 
 .DESCRIPTION
@@ -33,19 +33,19 @@
     Show what would happen without making any changes.
 
 .EXAMPLE
-    .\Apply-Fix465.ps1
+    .\Apply-Fix449.ps1
     Apply the patch, auto-discovering the extension folder.
 
 .EXAMPLE
-    .\Apply-Fix465.ps1 -WhatIf
+    .\Apply-Fix449.ps1 -WhatIf
     Preview what the script would do without modifying any files.
 
 .EXAMPLE
-    .\Apply-Fix465.ps1 -Restore
+    .\Apply-Fix449.ps1 -Restore
     Roll back to the most recent backup created by a previous run.
 
 .EXAMPLE
-    .\Apply-Fix465.ps1 -ExtensionPath "C:\MyExtensions\ms-windows-ai-studio.windows-ai-studio-1.4.3"
+    .\Apply-Fix449.ps1 -ExtensionPath "C:\MyExtensions\ms-windows-ai-studio.windows-ai-studio-1.4.3"
     Apply the patch to a specific extension folder.
 
 .NOTES
@@ -92,7 +92,7 @@ Write-Host "Target    : $jsPath"        -ForegroundColor Cyan
 
 # --- 2. Restore mode --------------------------------------------------------
 if ($Restore) {
-    $backup = Get-ChildItem -Path (Split-Path $jsPath) -Filter 'extension.js.465.bak*' |
+    $backup = Get-ChildItem -Path (Split-Path $jsPath) -Filter 'extension.js.449.bak*' |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if (-not $backup) { throw "No backup file found next to $jsPath" }
     if ($PSCmdlet.ShouldProcess($jsPath, "Restore from backup '$($backup.Name)'")) {
@@ -136,7 +136,7 @@ if ($alreadyPatched -and ($content.Contains($patches[0].New) -or $content.Contai
 
 # --- 5. Backup --------------------------------------------------------------
 $stamp      = Get-Date -Format 'yyyyMMdd-HHmmss'
-$backupPath = "$jsPath.465.bak.$stamp"
+$backupPath = "$jsPath.449.bak.$stamp"
 if ($PSCmdlet.ShouldProcess($backupPath, 'Create backup')) {
     Copy-Item $jsPath $backupPath -Force
     Write-Host "Backup    : $backupPath" -ForegroundColor Green
